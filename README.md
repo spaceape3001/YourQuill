@@ -10,7 +10,7 @@ Your Quill is about world building for stories, universes, D&D campaigns, or eve
 
 ### Building
 
-Your Quill uses CMake for build management and C++26 as the language standard.  On linux, the build type is determined based on the final directory name (ie build/Debug vs build/Release).  
+Your Quill uses CMake for build management and C++26 as the language standard.  On Linux, the build type is determined based on the final directory name (ie build/Debug vs build/Release).  
 
 ### Contributing
 
@@ -20,27 +20,20 @@ Your Quill uses CMake for build management and C++26 as the language standard.  
 * Intel TBB (thread building blocks)
 * Graphviz
 * Log4Cpp
-* Curl (might vanish...)
+* Curl
 * Perl
 * Latest web browser, javascript enabled.
 * ArgoUML &mdash; For offline UML documentation
-* RapidXML &mdash; Bundled
+* RapidXML &mdash; as submodule
 * ASIO (non-boost) &mdash; as submodule
 * Boost-ext UT &mdash; as submoule
 * NLohmann JSON &mdash; as submodule
 * Sqlite3
-* Imgui &mdash; BUNDLED
-* Glfw3 &mdash;
-* Vulkan &mdash;
 * Imagemagick &mdash;
 * GLM
-* STB &mdash; as submodule (may become a imagemagick successor)
-* Vma &mdash; as submodule
 
 Future dependencies....
 * Libzip &mdash; (pending)
-* Graphviz
-* Vulkan Memory Allocator
 
 ## Known Bugs
 *   Qt WebEngine may crash with a complaint about GBM.  If so
