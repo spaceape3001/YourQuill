@@ -8,7 +8,7 @@ Sub-keys are used when there's a qualification to something.  (ie, various image
 
 For instance, 
 
-`leaf.yq` is the leaf. `leaf.png` is the thumbnail (shown everywhere), while `leaf.flag.png` would be it's "flag" subkey.
+`leaf.y` is the leaf. `leaf.png` is the thumbnail (shown everywhere), while `leaf.flag.png` would be it's "flag" subkey.
 
 ## Directories
 

@@ -1,6 +1,18 @@
 #! Leafs
 
-Leaf is the wiki page that we see, ends in a ``*.w`` extension.  It's expected these files will be hand-crafted for some time.  
+A leaf is a wiki page stored in a ``.y`` file.
+
+##  Example
+
+In a workspace that uses the plot template, save the following as ``harbor.y`` alongside ``.yquill``.
+
+    %title  Lantern Harbor
+    %class  City
+    %brief  A port on the western coast.
+
+    At dusk, the ferries follow a line of lanterns through the fog.
+
+Keep the first three lines flush left in the file. The blank line separates the attributes from the page text.
 
 ##  File
 
