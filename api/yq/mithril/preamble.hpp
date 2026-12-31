@@ -111,12 +111,15 @@ namespace yq::mithril {
     using ClassCountMap         = std::map<Class,HCountU64>;
     using ClassCxn              = Connection<Class,Class>;
     using ClassHopMap           = std::map<Class,HopCount>;
+    using ClassClassMMap        = std::multimap<Class,Class>;
     using ClassPair             = std::pair<Class,Class>;
     using ClassPairSet          = std::set<ClassPair>;
+    using ClassPairVector       = std::vector<ClassPair>;
     using ClassSet              = std::set<Class>;
     using ClassU64Pair          = std::pair<Class,uint64_t>;
     using ClassVector           = std::vector<Class>;
     using ClassU64Map           = std::map<Class,uint64_t>;
+    using ClassHopLookup        = std::map<ClassPair, uint64_t>;
    
     using DirectoryCSpan        = std::span<const Directory>;
     using DirectorySet          = std::set<Directory>;

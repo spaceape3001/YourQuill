@@ -55,6 +55,7 @@ namespace yq::mithril::cdb {
     */
     size_t                      all_classes_count();
     
+    ClassSet                    all_classes_set();
     
     //! Alternative keys for class
     string_set_t                alternative_keys(Class);

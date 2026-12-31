@@ -71,6 +71,12 @@ namespace yq::mithril::cdb {
         return s.size();
     }
 
+    ClassSet                    all_classes_set()
+    {
+        static thread_local CacheQuery    qu("SELECT id FROM " TBL_CLASSES " WHERE category=?");
+        return qu.set<Class>();
+    }
+
     string_set_t        alternative_keys(Class c)
     {
         static thread_local CacheQuery   s("SELECT k FROM CLookup WHERE class=? AND priority=0");
@@ -570,7 +576,7 @@ namespace yq::mithril::cdb {
             ret.plural      = s.v_string(4);
             ret.brief       = s.v_string(5);
             ret.icon        = Image(s.v_uint64(6));
-            //ret.deps        = Graph(s.v_uint64(7));
+            ret.dep_graph   = Graphviz(s.v_uint64(7));
             if(autoKey && ret.name.empty())
                 ret.name    = ret.key;
             ret.category    = Category(s.v_uint64(8));
