@@ -88,6 +88,12 @@ Brief description for tables.
 The key is what another leaf can use in [] to create a link, universally applied
 
 
+### Tag
+
+    %tag    (key)
+
+Use the same tag key on several leafs to group them by story. See the [missing ferry example](tag.md).
+
 ### Notes
 
 	%notes (notes)
