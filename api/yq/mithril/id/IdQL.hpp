@@ -8,6 +8,7 @@
 
 #include <yq/mithril/id/Id.hpp>
 #include <yq/typedef/expected.hpp>
+#include <functional>
 
 /*
     This is implementing a simple query language for web queries.

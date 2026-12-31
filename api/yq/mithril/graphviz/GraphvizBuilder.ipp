@@ -66,4 +66,22 @@ namespace yq::mithril {
     {
         return cdb::db_graphviz(make_dot(), m_name);
     }
+
+    void                    Graphviz::Builder::set_layout(LayoutDirection laydir)
+    {
+        switch(laydir){
+        case LayoutDirection::LeftToRight:
+            m_rank  = "LR";
+            break;
+        case LayoutDirection::RightToLeft:
+            m_rank  = "RL";
+            break;
+        case LayoutDirection::TopToBottom:
+            m_rank  = "TB";
+            break;
+        case LayoutDirection::BottomToTop:
+            m_rank  = "BT";
+            break;
+        }
+    }
 }

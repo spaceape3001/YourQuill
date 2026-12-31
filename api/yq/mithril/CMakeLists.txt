@@ -7,6 +7,7 @@
 project(yq_mithril)
 
 add_library(${PROJECT_NAME} SHARED
+
     id/IdQL.cpp
 
     directories.cpp

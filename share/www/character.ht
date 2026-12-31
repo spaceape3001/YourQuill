@@ -19,7 +19,6 @@
     }, firstLoad);
     
     function firstLoad(character){
-    console.log(character);
         atomHeader(character);
         atomAttributes();
         clickGraph("FamilyTree", "Family Tree", 0);

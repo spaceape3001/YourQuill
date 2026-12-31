@@ -8,6 +8,7 @@
 
 #include <yq/mithril/preamble.hpp>
 #include <vector>
+#include <yq/mithril/graphviz/Graphviz.hpp>
 
 namespace yq::mithril {
     struct Graphviz;
@@ -24,6 +25,7 @@ namespace yq::mithril {
         ByteArray               html_bytes(Graphviz);
         size_t                  html_size(Graphviz);
         std::string             html_text(Graphviz);
+        Graphviz::Info          info(Graphviz);
         std::string             key(Graphviz);
         std::string             name(Graphviz);
         ByteArray               svg_bytes(Graphviz);

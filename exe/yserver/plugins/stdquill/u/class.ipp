@@ -10,23 +10,52 @@
 #include <yq/mithril/class/ClassCDB.hpp>
 #include <yq/mithril/class/ClassData.hpp>
 #include <yq/mithril/class/ClassDiff.hpp>
+#include <yq/mithril/class/ClassGraph.hpp>
 #include <yq/mithril/class/ClassInfo.hpp>
 #include <yq/container/map_utils.hpp>
 
 namespace {
-    void    class_graph_redraw(bool trigger=false)
+    
+    static ClassGraphOptions makeDefaultGraphOptions()
     {
-        static bool     s_ready = false;
-        
-        if(!s_ready){
-            if(!trigger)
-                return ;
-                
-            s_ready = true;
-        }
-        
-            
+        ClassGraphOptions   opts;
+        opts.focus.style.bgcolor  = "yellow";
+        opts.focus.style.fgcolor  = "black";
+        opts.focus.style.enabled  = true;
+        opts.nodes.style.bgcolor  = "white";
+        opts.nodes.style.fgcolor  = "black";
+        opts.nodes.style.enabled  = true;
+        return opts;
+    };
+    
+    static const ClassGraphOptions kDepGraphOptions = makeDefaultGraphOptions();
+    
+    void    class_dep_graph_redraw(all_k)
+    {
+        ClassGraph  cgraph  = class_dep_graph(ALL);
+        auto gviz    = make_graphviz(cgraph, kDepGraphOptions);
+        if(!gviz || !gviz->id)
+            return;
+        gClassGraph = gviz->id;
     }
+    
+    void    class_dep_graph_redraw(Class c)
+    {
+        ClassGraph  cgraph  = class_dep_graph(c);
+        auto gviz    = make_graphviz(cgraph, kDepGraphOptions);
+        if(!gviz || !gviz->id)
+            return;
+        
+        static thread_local CacheQuery ugraph("UPDATE Classes SET deps=? WHERE id=?");
+        ugraph.exec(*gviz, c);
+    }
+    
+    void    class_dep_graph_redraw(const ClassSet& classes)
+    {
+        for(Class c : classes)
+            class_dep_graph_redraw(c);
+    }
+    
     
     template <typename T, typename I=hop_t>
     std::map<T, HCount<I>>   enumerate_hops(T c, std::function<std::set<T>(T)> fn)
@@ -52,12 +81,13 @@ namespace {
         
         return ret;
     }
-    
 
     void    u_class(Class c, Change chg, bool s5=false)
     {
         if(!c)
-            return ;
+            return;
+            
+        ClassSet    cgraph_use;
     
         Class::Diff   x { 
             .x = c, 
@@ -202,6 +232,7 @@ namespace {
                 iBase.bind(3, j.second.cnt);
                 iBase.exec();
             }
+
             for(auto& j : x.bases.modified){
                 uBase.bind(1, j.second.cnt);
                 uBase.bind(2, x.id);
@@ -218,6 +249,7 @@ namespace {
                 iBase.bind(2, x.id);
                 iBase.bind(3, j.second.cnt);
             }
+
             for(auto& j : x.deriveds.modified){
                 uBase.bind(1, j.second.cnt);
                 uBase.bind(2, j.first.id);
@@ -283,6 +315,10 @@ namespace {
                 sq.exec(x.id);
         }
         
+        if(s5 && !cgraph_use.empty()){
+            class_dep_graph_redraw(ALL);
+            class_dep_graph_redraw(cgraph_use);
+        }
     }
     
     
@@ -430,8 +466,8 @@ namespace {
     
     void    s4_class()
     {
-        class_graph_redraw();
-        //  sends out notifications?
+        class_dep_graph_redraw(ALL);
+        class_dep_graph_redraw(cdb::all_classes_set());
     }
 
     void    s5_class(Fragment frag, Change chg)

@@ -1,15 +1,32 @@
 #! Classes
 
-<input id="ColumnSlider" type="range" min="1" max="10" value="3"/>
-<table id="ClassTable">
-    <tr><td> LOADING...
-</table>
+
+<div id="ClassTableHeader" ></div>
+<div id="ClassTableDiv">
+    <input id="ColumnSlider" type="range" min="1" max="10" value="3"/>
+    <table id="ClassTable">
+        <tr><td> LOADING...
+    </table>
+</div>
+
+<div id="ClassUseGraph" ></div>
 
 <script src="/js/atoms.js"></script>
 <script src="/js/classes.js"></script>
 <script src="/js/tabular.js"></script>
 <script>
+    headerSpan("ClassTableHeader", "ClassTableSpan", "Class Table");
+    new ToggledVisibility("ClassTableSpan", "ClassTableDiv", 1);
 	reloadClasses();
+    
+    fetch(pathRewrite(window.location, "/api/classes/usegraph"))
+                .then((response) => response.json())
+                .then((data) =>  {
+        clickGraph("ClassUseGraph", "Class Use Graph", data.usegraph);
+    });
+    
+    
+    
 </script>
 
 

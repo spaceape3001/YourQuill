@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <yq/mithril/enum/LayoutDirection.hpp>
 #include <yq/mithril/graphviz/Graphviz.hpp>
 
 namespace yq::mithril {
@@ -50,6 +51,8 @@ namespace yq::mithril {
         
         std::string                 make_dot() const;
         Graphviz                    build() const;
+        
+        void                        set_layout(LayoutDirection);
 
         const std::string           m_name;
         std::vector<Node>           m_nodes;
