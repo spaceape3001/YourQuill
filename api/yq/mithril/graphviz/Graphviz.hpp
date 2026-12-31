@@ -22,6 +22,7 @@ namespace yq::mithril {
         struct Node;
         struct Edge;
         struct Builder;
+        struct Info;
         
         static std::string      dot2html(std::string_view);
         static std::string      dot2svg(std::string_view);

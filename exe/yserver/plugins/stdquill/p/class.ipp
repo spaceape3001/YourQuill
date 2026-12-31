@@ -45,6 +45,14 @@ namespace {
                 { "classes", json_(ret) }
             };
         }
+        
+        json p_api_classes_use_graph(WebContext&ctx)
+        {
+            return json{
+                { "usegraph", (uint64_t) gClassGraph}
+            };
+        }
+        
 
     //  -----------------------------------------------------------------------
     //      PAGES
@@ -330,6 +338,7 @@ namespace {
                 .argument("category", "Specify category")
                 .description("Lists out classes according to search criteria, or ALL classes by default")
             ;
+            reg_webpage<p_api_classes_use_graph>("/api/classes/usegraph");
 
             //reg_webgroup({
                 //reg_webpage<p_class>("/class").argument("ID", "Class ID").label("Overview"),

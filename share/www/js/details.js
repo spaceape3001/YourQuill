@@ -173,16 +173,8 @@ if(!window.detailsJS){
             if(ad == null)
                 return;
 
-            let spn  = document.createElement("span");
-            spn.setAttribute("id", "AttributeSpan");
-            spn.style.display   = "inline";
-            ad.appendChild(spn);
-            
-            let h2  = document.createElement("H2");
-            h2.innerText    = "Attributes";
-            h2.style.display    = "inline";
-            ad.appendChild(h2);
-            
+            headerSpan(ad, "AttributeSpan", "Attributes");
+
             let adiv    = document.createElement("div");
             adiv.setAttribute("id", "AttributeDiv");
             ad.appendChild(adiv);

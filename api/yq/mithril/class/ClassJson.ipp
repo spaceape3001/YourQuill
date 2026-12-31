@@ -21,7 +21,8 @@ namespace yq::mithril {
             { "id", x.id },
             { "key", i.key },
             { "name", i.name },
-            { "plural", i.plural }
+            { "plural", i.plural },
+            { "usegraph", i.dep_graph.id }
         };
         
         if(i.category)

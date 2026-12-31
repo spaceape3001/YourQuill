@@ -11,6 +11,7 @@
 #include "ClassCDB.ipp"
 #include "ClassData.ipp"
 #include "ClassFile.ipp"
+#include "ClassGraph.ipp"
 #include "ClassHtml.ipp"
 #include "ClassJson.ipp"
 #include "ClassPost.ipp"

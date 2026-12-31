@@ -19,6 +19,12 @@ namespace {
     static ClassGraphOptions makeDefaultGraphOptions()
     {
         ClassGraphOptions   opts;
+        opts.focus.style.bgcolor  = "yellow";
+        opts.focus.style.fgcolor  = "black";
+        opts.focus.style.enabled  = true;
+        opts.nodes.style.bgcolor  = "white";
+        opts.nodes.style.fgcolor  = "black";
+        opts.nodes.style.enabled  = true;
         return opts;
     };
     

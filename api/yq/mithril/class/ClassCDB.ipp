@@ -73,7 +73,7 @@ namespace yq::mithril::cdb {
 
     ClassSet                    all_classes_set()
     {
-        static thread_local CacheQuery    qu("SELECT id FROM " TBL_CLASSES " WHERE category=?");
+        static thread_local CacheQuery    qu("SELECT id FROM " TBL_CLASSES "");
         return qu.set<Class>();
     }
 

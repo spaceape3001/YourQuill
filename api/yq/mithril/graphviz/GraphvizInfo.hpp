@@ -1,0 +1,17 @@
+////////////////////////////////////////////////////////////////////////////////
+//
+//  YOUR QUILL
+//
+////////////////////////////////////////////////////////////////////////////////
+
+#pragma once
+
+#include <yq/mithril/graphviz/Graphviz.hpp>
+
+namespace yq::mithril {
+    struct Graphviz::Info {
+        std::string     html;
+        std::string     key;
+        std::string     name;
+    };
+}

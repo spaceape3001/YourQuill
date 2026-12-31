@@ -203,6 +203,7 @@ function nonnull(items){
             if(this.div == null)
                 return;
 
+            //this.
             this.closedIcon = document.createElement("img");
             this.closedIcon.setAttribute("src", "/img/right.svg");
             this.closedIcon.setAttribute("class", "button");
@@ -215,7 +216,11 @@ function nonnull(items){
 
             this.span.prepend(this.closedIcon);
             this.span.prepend(this.openIcon);
+            this.ssKey  = spnID + "Toggle";
         
+            if(sessionStorage.getItem(this.ssKey))
+                onoff   = parseInt(sessionStorage.getItem(this.ssKey));
+                
             if(onoff){
                 this.open();
             } else {
@@ -237,6 +242,7 @@ function nonnull(items){
             this.closedIcon.style.display  = "none";
             this.openIcon.style.display    = "inline";
             this.div.style.display         = "block";
+            sessionStorage.setItem(this.ssKey, 1);
         }
         
         close()
@@ -244,33 +250,47 @@ function nonnull(items){
             this.closedIcon.style.display  = "inline";
             this.openIcon.style.display    = "none";
             this.div.style.display         = "none";
+            sessionStorage.setItem(this.ssKey, 0);
         }
     };
     
+function isString(val) {
+  return typeof val === 'string' || val instanceof String;
+}
     
+function headerSpan(div, spnID, title) {
+    let ad = div;
+    if(isString(div))
+        ad = document.getElementById(div);
+    if(ad == null)
+        return ;
+        
+    let spn  = document.createElement("span");
+    spn.setAttribute("id", spnID);
+    spn.style.display   = "inline";
+    ad.appendChild(spn);
+        
+    let h2  = document.createElement("H2");
+    h2.innerText    = title;
+    h2.style.display    = "inline";
+    ad.appendChild(h2);
+            
+}
     
     
 
 function clickGraph(divID, title, graphID, onoff=0){
     if(divID == null)
         return;
+    
     let div = document.getElementById(divID);
     if(div == null){
         console.log("Bad element!");
         return;
     }
-    
     let spnID   = divID + "Span";
-    let spn = document.createElement("span");
-    spn.setAttribute("id", spnID);
-    spn.style.display   = "inline";
-    div.appendChild(spn);
-    
-    let h2  = document.createElement("h2");
-    h2.innerText    = title;
-    h2.style.display    = "inline";
-    div.appendChild(h2);
-    
+
+    headerSpan(div, spnID, title);
     
     let miniID  = divID + "Div";
     let miniDiv = document.createElement("div");
@@ -281,9 +301,32 @@ function clickGraph(divID, title, graphID, onoff=0){
     if(graphID == 0){
         miniDiv.innerText   = "(no graph specified)";
         return;
+    } else {
+        
+        let mapID   = "map" + graphID;
+        
+        let img = document.createElement("img");
+        img.setAttribute("src", pathRewrite(window.location, "/graphviz/svg", "id=" + graphID));
+        img.setAttribute("alt", title);
+        
+        miniDiv.appendChild(img);
+        let mapdiv=document.createElement("div");
+        miniDiv.appendChild(mapdiv);
+        
+        fetch(pathRewrite(window.location, "/api/graphviz", "id=" + graphID))
+                .then((response) => response.json())
+                .then((data) =>  {
+            
+            img.setAttribute("usemap", "#" + data.name);
+            
+            mapdiv.innerHTML    = data.html;
+        });
+        
+        
+        
+        
+        
+        // fetch...
     }
-   
-    miniDiv.innerText   = "(pending)";
-   
 }
 

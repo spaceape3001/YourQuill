@@ -38,7 +38,7 @@ namespace yq::mithril {
         
         struct  {
             std::string         name    = "class_graph";
-            LayoutDirection     layout  = LayoutDirection::BottomToTop;
+            LayoutDirection     layout  = LayoutDirection::RightToLeft;
             style_t             style;
         } graph;
         

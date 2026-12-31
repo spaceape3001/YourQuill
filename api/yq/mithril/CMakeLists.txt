@@ -8,7 +8,6 @@ project(yq_mithril)
 
 add_library(${PROJECT_NAME} SHARED
 
-    class/ClassGraph.cpp
     id/IdQL.cpp
 
     directories.cpp

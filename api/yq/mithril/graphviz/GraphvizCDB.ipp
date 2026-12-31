@@ -6,6 +6,7 @@
 
 #include "Graphviz.hpp"
 #include "GraphvizCDB.hpp"
+#include "GraphvizInfo.hpp"
 #include <yq/mithril/wksp/CacheQuery.hpp>
 
 namespace yq::mithril::cdb {
@@ -89,6 +90,20 @@ namespace yq::mithril::cdb {
     {
         static thread_local CacheQuery s("SELECT html FROM Graphvizs WHERE id=?");
         return s.str(g.id);
+    }
+
+    Graphviz::Info          info(Graphviz g)
+    {
+        static thread_local CacheQuery s("SELECT name, html FROM Graphvizs WHERE id=?");
+        auto s_af = s.af();
+        s.bind(1, g.id);
+        Graphviz::Info ret;
+        if(s.step() == SQResult::Row){
+            ret.key     = key(g); // s.v_string(1);
+            ret.name    = s.v_string(1);
+            ret.html    = s.v_string(2);
+        }
+        return ret;
     }
     
     std::string             key(Graphviz)

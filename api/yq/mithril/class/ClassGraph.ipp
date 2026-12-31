@@ -52,9 +52,8 @@ namespace yq::mithril {
         
         static thread_local CacheQuery s("SELECT class,base FROM " TBL_CLASS_DEPEND " WHERE hops=0");
         auto af = s.af();
-        s.exec();
         while(s.step() == SQResult::Row)
-            ret.edges.insert(ClassPair{ s.v_uint64(2), s.v_uint64(1) });
+            ret.edges.insert(ClassPair{ s.v_uint64(1), s.v_uint64(2) });
         
         return ret;
     }

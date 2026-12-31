@@ -28,6 +28,17 @@ namespace {
             return json_(v);
         }
         
+        json p_api_graphviz_html(WebContext& ctx)
+        {
+            Graphviz    v   = arg::graphviz(ctx);
+            if(!v)
+                throw HttpStatus::BadArgument;
+            json j{
+                { "html", cdb::html_text(v) }
+            };
+            return j;
+        }
+
         json p_api_graphviz_key(WebContext& ctx)
         {
             Graphviz    v   = arg::graphviz(ctx);
@@ -139,6 +150,7 @@ namespace {
         {
             reg_webpage<p_api_graphviz>("/api/graphviz").argument("ID", "Graphviz ID");
             reg_webpage<p_api_graphviz_key>("/api/graphviz/key").argument("ID", "Graphviz ID");
+            reg_webpage<p_api_graphviz_html>("/api/graphviz/html").argument("id", "ID for the graphviz").description("Graphviz HTML");
             reg_webpage<p_api_graphvizs>("/api/graphvizs");
 
             reg_webpage<p_graphviz>("/graphviz").argument("id", "ID for the graphviz").description("Shows a graphviz graph");
