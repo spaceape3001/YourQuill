@@ -77,7 +77,7 @@ namespace {
 
             reg_webpage<p_dev_groups>("/dev/groups");
 
-            reg_webtemplate("/group", wksp::shared("www/group.ht"sv));
-            reg_webtemplate("/groups", wksp::shared("www/groups.ht"sv));
+            //reg_webtemplate("/group", wksp::shared("www/group.ht"sv));
+            //reg_webtemplate("/groups", wksp::shared("www/groups.ht"sv));
         }
 }

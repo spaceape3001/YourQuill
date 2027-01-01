@@ -79,8 +79,8 @@ namespace {
             
             reg_webpage<p_dev_books>("/dev/books");
 
-            reg_webtemplate("/book", wksp::shared("www/book.ht"sv));
-            reg_webtemplate("/books", wksp::shared("www/books.ht"sv));
+            //reg_webtemplate("/book", wksp::shared("www/book.ht"sv));
+            //reg_webtemplate("/books", wksp::shared("www/books.ht"sv));
         }
         
 }

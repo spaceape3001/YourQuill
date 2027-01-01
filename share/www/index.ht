@@ -25,37 +25,39 @@
     </tr>
     <tr class="nh">
         <td class="nh-subicon"><img class="subnh" src="img/books.svg"/></td>
-        <td class="nh-sublink"><a href="/books">Books</a></td>
+        <td class="nh-sublink"><a href="/atoms?class=book">Books</a></td>
     </tr>
     <tr class="nh">
         <td class="nh-subicon"><img class="subnh" src="img/characters.svg"/></td>
-        <td class="nh-sublink"><a href="/characters">Characters</a></td>
+        <td class="nh-sublink"><a href="/atoms?class=character">Characters</a></td>
     </tr>
     <tr class="nh">
-        <td class="nh-icon"><img class="nh" src="img/essays.svg"/></td>
-        <td class="nh-link">Essays</td>
+        <td class="nh-subicon"><img class="nh" src="img/essays.svg"/></td>
+        <td class="nh-sublink"><a href="/atoms?class=essay">Essays</a></td>
     </tr>
     <tr class="nh">
         <td class="nh-subicon"><img class="subnh" src="img/random.svg"/></td>
-        <td class="nh-sublink"><a href="/games">Games</a></td>
+        <td class="nh-sublink"><a href="/atoms?class=game">Games</a></td>
     </tr>
     <tr class="nh">
-        <td class="nh-icon"><img class="nh" src="img/groups.svg"/></td>
-        <td class="nh-link"><a href="/groups">Groups &amp; Organizations</groups:</td>
+        <td class="nh-subicon"><img class="nh" src="img/groups.svg"/></td>
+        <td class="nh-sublink"><a href="/atoms?class=group">Groups &amp; Organizations</groups:</td>
     </tr>
     <tr class="nh">
         <td class="nh-subicon"><img class="subnh" src="img/places.svg"/></td>
-        <td class="nh-sublink"><a href="/places">Places</td></td>
+        <td class="nh-sublink"><a href="/atoms?class=place">Places</a></td>
     </tr>
     <tr class="nh">
-        <td class="nh-icon"><img class="nh" src="img/stories.svg"/></td>
-        <td class="nh-link">Stories</td></tr>
+        <td class="nh-subicon"><img class="nh" src="img/stories.svg"/></td>
+        <td class="nh-sublink"><a href="/atoms?class=story">Stories</a></td>
+    </tr>
     <tr class="nh">
-        <td class="nh-icon"><img class="nh" src="img/tidbits.svg"/>
-        </td><td class="nh-link">Tidbits &amp; Misc</td></tr>
+        <td class="nh-subicon"><img class="nh" src="img/tidbits.svg"/></td>
+        <td class="nh-sublink">Tidbits &amp; Misc</td>
+    </tr>
     <tr class="nh">
-        <td class="nh-icon"><img class="nh" src="img/events.svg"/></td>
-        <td class="nh-link"><a href="/events">Timeline (Events)</a></td>
+        <td class="nh-subicon"><img class="nh" src="img/events.svg"/></td>
+        <td class="nh-sublink"><a href="/atoms?class=event">Timeline (Events)</a></td>
     </tr>
     <tr><td colspan="2"><hr width="50%" /></td></tr>
     <tr class="nh">

@@ -76,7 +76,7 @@ namespace {
 
             reg_webpage<p_dev_entities>("/dev/entities");
 
-            reg_webtemplate("/entities", wksp::shared("www/entities.ht"sv));
-            reg_webtemplate("/entity", wksp::shared("www/entity.ht"sv));
+            //reg_webtemplate("/entities", wksp::shared("www/entities.ht"sv));
+            //reg_webtemplate("/entity", wksp::shared("www/entity.ht"sv));
         }
 }

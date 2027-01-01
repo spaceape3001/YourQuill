@@ -77,8 +77,7 @@ namespace {
 
             reg_webpage<p_dev_places>("/dev/places");
 
-            reg_webtemplate("/place", wksp::shared("www/place.ht"sv));
-            reg_webtemplate("/places", wksp::shared("www/places.ht"sv));
-            
+            //reg_webtemplate("/place", wksp::shared("www/place.ht"sv));
+            //reg_webtemplate("/places", wksp::shared("www/places.ht"sv));
         }
 }
