@@ -77,7 +77,7 @@ namespace {
             reg_webpage<p_api_games>("/api/games");
             
             reg_webpage<p_dev_games>("/dev/games");
-            reg_webtemplate("/game", wksp::shared("www/game.ht"sv));
-            reg_webtemplate("/games", wksp::shared("www/games.ht"sv));
+            //reg_webtemplate("/game", wksp::shared("www/game.ht"sv));
+            //reg_webtemplate("/games", wksp::shared("www/games.ht"sv));
         }
 }

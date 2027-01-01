@@ -94,7 +94,7 @@ namespace {
 
             reg_webpage<p_dev_things>("/dev/things");
 
-            reg_webtemplate("/thing", wksp::shared("www/thing.ht"sv));
-            reg_webtemplate("/things", wksp::shared("www/things.ht"sv));
+            //reg_webtemplate("/thing", wksp::shared("www/thing.ht"sv));
+            //reg_webtemplate("/things", wksp::shared("www/things.ht"sv));
         }
 }

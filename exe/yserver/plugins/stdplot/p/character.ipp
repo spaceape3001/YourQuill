@@ -51,16 +51,16 @@ namespace {
     //      PAGES
     //  -----------------------------------------------------------------------
 
-		void p_character(WebHtml& h)
-		{
-			h.title() << "Character";
-		}
+		//void p_character(WebHtml& h)
+		//{
+			//h.title() << "Character";
+		//}
     
-		void p_characters(WebHtml& h)
-		{
+		//void p_characters(WebHtml& h)
+		//{
 			
-			h.title() << "Characters";
-		}
+			//h.title() << "Characters";
+		//}
     
     //  -----------------------------------------------------------------------
     //      ADMIN
@@ -88,11 +88,11 @@ namespace {
 
             reg_webpage<p_dev_characters>("/dev/characters");
 
-            reg_webtemplate("/character", wksp::shared("www/character.ht"sv));
-            reg_webtemplate("/characters", wksp::shared("www/characters.ht"sv));
+            //reg_webtemplate("/character", wksp::shared("www/character.ht"sv));
+            //reg_webtemplate("/characters", wksp::shared("www/characters.ht"sv));
             
-            reg_webpage<p_character>("/character2");
-            reg_webpage<p_characters>("/characters2");
+            //reg_webpage<p_character>("/character2");
+            //reg_webpage<p_characters>("/characters2");
         }
         
 }

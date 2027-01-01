@@ -10,6 +10,6 @@
 #include <yq/mithril/preamble.hpp>
 
 namespace yq::mithril {
-    json json_(Atom);
-    json json_(const AtomVector&);
+    json json_(Atom, unsigned options=0);
+    json json_(const AtomVector&, unsigned options=0);
 }

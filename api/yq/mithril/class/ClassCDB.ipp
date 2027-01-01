@@ -360,7 +360,7 @@ namespace yq::mithril::cdb {
     
     ClassVector          def_reverses(Class c, Sorted sorted)
     {
-        static thread_local CacheQuery qs("SELECT reverse FROM " TBL_CLSDEF_REVERSE " INNER JOIN " TBL_CLASSES " ON " TBL_CLSDEF_USE ".use=" TBL_CLASSES ".id WHERE class=? ORDER BY " TBL_CLASSES ".K");
+        static thread_local CacheQuery qs("SELECT reverse FROM " TBL_CLSDEF_REVERSE " INNER JOIN " TBL_CLASSES " ON " TBL_CLSDEF_REVERSE ".reverse=" TBL_CLASSES ".id WHERE class=? ORDER BY " TBL_CLASSES ".K");
         static thread_local CacheQuery qu("SELECT reverse FROM " TBL_CLSDEF_REVERSE " WHERE class=?");
         CacheQuery& s = sorted ? qs : qu;
         return s.vec<Class>(c.id);
@@ -401,7 +401,7 @@ namespace yq::mithril::cdb {
 
     ClassVector          def_sources(Class c, Sorted sorted)
     {
-        static thread_local CacheQuery qs("SELECT source FROM " TBL_CLSDEF_SOURCE " INNER JOIN " TBL_CLASSES " ON " TBL_CLSDEF_USE ".use=" TBL_CLASSES ".id WHERE class=? ORDER BY " TBL_CLASSES ".K");
+        static thread_local CacheQuery qs("SELECT source FROM " TBL_CLSDEF_SOURCE " INNER JOIN " TBL_CLASSES " ON " TBL_CLSDEF_SOURCE ".source=" TBL_CLASSES ".id WHERE class=? ORDER BY " TBL_CLASSES ".K");
         static thread_local CacheQuery qu("SELECT source FROM " TBL_CLSDEF_SOURCE " WHERE class=?");
         CacheQuery& s = sorted ? qs : qu;
         return s.vec<Class>(c.id);
@@ -421,7 +421,7 @@ namespace yq::mithril::cdb {
 
     ClassVector          def_targets(Class c, Sorted sorted)
     {
-        static thread_local CacheQuery qs("SELECT target FROM " TBL_CLSDEF_TARGET " INNER JOIN " TBL_CLASSES " ON " TBL_CLSDEF_USE ".use=" TBL_CLASSES ".id WHERE class=? ORDER BY " TBL_CLASSES ".K");
+        static thread_local CacheQuery qs("SELECT target FROM " TBL_CLSDEF_TARGET " INNER JOIN " TBL_CLASSES " ON " TBL_CLSDEF_TARGET ".target=" TBL_CLASSES ".id WHERE class=? ORDER BY " TBL_CLASSES ".K");
         static thread_local CacheQuery qu("SELECT target FROM " TBL_CLSDEF_TARGET " WHERE class=?");
         CacheQuery& s = sorted ? qs : qu;
         return s.vec<Class>(c.id);

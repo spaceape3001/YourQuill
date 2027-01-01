@@ -44,3 +44,5 @@ extern std::atomic<uint64_t>        gClassGraph;
 
 void    update_css();
 
+unsigned int decode_options(WebContext&);
+
