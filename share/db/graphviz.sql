@@ -3,6 +3,7 @@ CREATE TABLE Graphvizs (
     name        VARCHAR(255),
     dot         TEXT,
     html        TEXT,
-    svg         BLOB
+    svg         BLOB,
+    expire      INTEGER NOT NULL DEFAULT 0
 );
 

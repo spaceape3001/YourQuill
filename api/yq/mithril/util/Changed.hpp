@@ -19,6 +19,7 @@ namespace yq::mithril {
         T       to;
         
         constexpr operator bool () const noexcept { return from != to; }
+        bool changed() const noexcept { return from != to; }
     };
     
     template <typename T, typename C, typename A>
@@ -41,6 +42,8 @@ namespace yq::mithril {
                 comp
             );
         }
+        
+        bool changed() const noexcept { return !added.empty() && !modified.empty() && !removed.empty(); }
     };
 
     template <typename T, typename C>
@@ -53,6 +56,7 @@ namespace yq::mithril {
         Set<T,C>     to;
 
         constexpr operator bool () const noexcept { return from != to; }
+        bool changed() const noexcept { return !added.empty() && !modified.empty() && !removed.empty(); }
         
         void    analyze(C comp=C())
         {
@@ -77,6 +81,7 @@ namespace yq::mithril {
         map_t   to;
         
         constexpr operator bool () const noexcept { return from != to; }
+        bool changed() const noexcept { return !added.empty() && !modified.empty() && !removed.empty(); }
         
         void    analyze(C comp=C())
         {
@@ -106,6 +111,7 @@ namespace yq::mithril {
         map_t   to;
         
         constexpr operator bool () const noexcept { return from != to; }
+        bool changed() const noexcept { return !added.empty() && !modified.empty() && !removed.empty(); }
         
         void    analyze(C comp=C())
         {

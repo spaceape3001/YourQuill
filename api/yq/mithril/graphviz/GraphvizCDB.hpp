@@ -16,6 +16,9 @@ namespace yq::mithril {
         std::vector<Graphviz>   all_graphvizs(Sorted sorted=Sorted{});
         size_t                  all_graphvizs_count();
         Graphviz                db_graphviz(std::string_view dot_data, std::string_view name);
+        void                    db_retire(Graphviz, unsigned expire=60);
+        void                    db_sweep(graphviz_k);
+        
         ByteArray               dot_bytes(Graphviz);
         size_t                  dot_size(Graphviz);
         std::string             dot_text(Graphviz);

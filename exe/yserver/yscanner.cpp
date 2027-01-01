@@ -36,6 +36,8 @@
 #include <yq/mithril/notify/Stage3.hpp>
 #include <yq/mithril/notify/Stage4.hpp>
 #include <yq/mithril/notify/Stage5.hpp>
+#include <yq/mithril/notify/Stage6.hpp>
+#include <yq/mithril/util/Rolex.hpp>
 #include <yq/mithril/wksp/CacheQuery.hpp>
 #include <yq/mithril/wksp/Workspace.hpp>
 
@@ -101,7 +103,13 @@ struct Watch {
     SizeTimestamp       szt;
 };
 
+struct Chrono {
+    const Stage6*       stage       = nullptr;
+    uint64_t            next        = 0;
+};
+
 std::vector<Watch>      gWatch;
+std::vector<Chrono>     gChrono;
 
 std::string_view    suffix(std::string_view n)
 {
@@ -486,6 +494,18 @@ void    pre_watch()
     }
 }
 
+void pre_chrono()
+{
+    for(const Stage6* s6 : Stage6::all()){
+        if(!s6) [[unlikely]]
+            continue;
+        Chrono ch;
+        ch.stage    = s6;
+        gChrono.push_back(ch);
+    }
+}
+
+
 void    stage6_watch()
 {
     for(Watch& w : gWatch){
@@ -500,6 +520,16 @@ void    stage6_watch()
     }
 }
 
+void stage6_chrono()
+{
+    for(Chrono& ch : gChrono){
+        uint64_t    curTime = clock_seconds();
+        if(ch.next < curTime){
+            ch.stage->invoke();
+            ch.next = curTime + ch.stage->interval();
+        }
+    }
+}
 
 //  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 //  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -518,12 +548,14 @@ void        run_scanner(Vector<std::thread>& threads)
         
         auto& db    = wksp::db();
         pre_watch();
+        pre_chrono();
 
         while(gQuit == Quit::No){
             std::this_thread::sleep_for(10ms);
             stage5_runtime();
             stage6_sweep();
             stage6_watch();
+            stage6_chrono();
             db.checkpoint();
         }
     });

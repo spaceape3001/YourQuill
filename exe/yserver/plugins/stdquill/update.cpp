@@ -78,6 +78,7 @@ namespace {
 #include <yq/mithril/notify/Stage2.hpp>
 #include <yq/mithril/notify/Stage3.hpp>
 #include <yq/mithril/notify/Stage4.hpp>
+#include <yq/mithril/notify/Stage6.hpp>
 #include <yq/mithril/novel/NovelCDB.hpp>
 //#include <yq/mithril/novel/NovelData.hpp>
 #include <yq/mithril/tag/Tag.hpp>
@@ -209,6 +210,7 @@ namespace {
 #include "u/document.ipp"
 #include "u/doodle.ipp"
 #include "u/field.ipp"
+#include "u/graphviz.ipp"
 #include "u/image.ipp"
 #include "u/leaf.ipp"
 #include "u/novel.ipp"
@@ -317,6 +319,8 @@ namespace {
                 on_change<s5_tag_icons>(FileSpec(CACHE, tags_folder(), z));
                 on_change<s5_user_icons>(FileSpec(CACHE, users_folder(), z));
             }
+            
+            on_stage6<s6_graphviz>();
         }
 
     //  now outside the above function, we register....

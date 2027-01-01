@@ -12,6 +12,7 @@
 #include <yq/mithril/class/ClassDiff.hpp>
 #include <yq/mithril/class/ClassGraph.hpp>
 #include <yq/mithril/class/ClassInfo.hpp>
+#include <yq/mithril/graphviz/GraphvizCDB.hpp>
 #include <yq/container/map_utils.hpp>
 
 namespace {
@@ -36,7 +37,9 @@ namespace {
         auto gviz    = make_graphviz(cgraph, kDepGraphOptions);
         if(!gviz || !gviz->id)
             return;
-        gClassGraph = gviz->id;
+        
+        uint64_t oldId  = gClassGraph.exchange(gviz->id);
+        cdb::db_retire(Graphviz{oldId});
     }
     
     void    class_dep_graph_redraw(Class c)
@@ -46,8 +49,14 @@ namespace {
         if(!gviz || !gviz->id)
             return;
         
+        // NOTE... this is going to have issues with non-sqlite databases
+        static thread_local CacheQuery sgraph("SELECT deps FROM Classes WHERE id=?");
         static thread_local CacheQuery ugraph("UPDATE Classes SET deps=? WHERE id=?");
+        
+        Graphviz    old = { sgraph.u64(c.id) };
         ugraph.exec(*gviz, c);
+        if(old)
+            cdb::db_retire(old);
     }
     
     void    class_dep_graph_redraw(const ClassSet& classes)
@@ -56,6 +65,11 @@ namespace {
             class_dep_graph_redraw(c);
     }
     
+    void    class_dep_graph_refresh_everybody()
+    {
+        class_dep_graph_redraw(ALL);
+        class_dep_graph_redraw(cdb::all_classes_set());
+    }
     
     template <typename T, typename I=hop_t>
     std::map<T, HCount<I>>   enumerate_hops(T c, std::function<std::set<T>(T)> fn)
@@ -315,10 +329,20 @@ namespace {
                 sq.exec(x.id);
         }
         
+
+        if(s5 && (
+            x.name.changed() || 
+            x.uses.changed()
+        )){
+            class_dep_graph_refresh_everybody();
+        }
+        
+        #if 0
         if(s5 && !cgraph_use.empty()){
             class_dep_graph_redraw(ALL);
             class_dep_graph_redraw(cgraph_use);
         }
+        #endif
     }
     
     
@@ -466,8 +490,7 @@ namespace {
     
     void    s4_class()
     {
-        class_dep_graph_redraw(ALL);
-        class_dep_graph_redraw(cdb::all_classes_set());
+        class_dep_graph_refresh_everybody();
     }
 
     void    s5_class(Fragment frag, Change chg)
