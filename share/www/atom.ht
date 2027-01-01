@@ -4,20 +4,10 @@
 
 <div id="Header" ></div>
 <div id="Attributes" ></div>
+<div id="FamilyTree" ></div>
 <div id="Context" ></div>
 
 <script src="/js/atoms.js"></script>
 <script src="/js/classes.js"></script>
 <script src="/js/details.js"></script>
-<script>
-    var atom = run("/api/atom", (data) => {
-        return new Atom(data);
-    }, firstLoad);
-    
-    function firstLoad(atom){
-        atomHeader(atom);
-        atomAttributes();
-        atomContext();
-    }
-</script>
-
+<script src="/js/atompage.js"></script>

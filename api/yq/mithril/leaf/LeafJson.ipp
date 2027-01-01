@@ -85,6 +85,24 @@ namespace yq::mithril {
         }
     }
 
+    json json_(const Context&ctx)
+    {
+        return json{
+                { "data", ctx.data },
+                { "format", key_of(ctx.format) },
+                { "icon", ctx.icon },
+                { "title", ctx.title }
+        };
+    }
+    
+    json json_(const std::vector<Context>&ctxs)
+    {
+        json j = json::array();
+        for(Context x : ctxs)
+            j.push_back(json_(x));
+        return j;
+    }
+
     json json_(Leaf x, all_k)
     {
         Leaf::Info  i   = cdb::info(x);

@@ -298,16 +298,26 @@ namespace yq::mithril {
             U_LEAF                  = 1 << 15,
             
             U_ATTRIBUTES            = 1 << 16,
+
             U_EDGES                 = 1 << 17,
-            
+
             
             ROOTS                   = 1 << 20
             
             //  Bits 24-47 are reserved for library-scoped uses
             //  Bits 48-63 are reserved for local uses
             
+            
         };
-        
+    }
+    
+    enum {
+        WANT_CLASSES        = 1 << 18, //!< Want classes
+        WANT_ATTRIBUTES     = 1 << 19,
+        WANT_CONTEXT        = 1 << 20
+    };
+    
+    namespace cdb {
     
         /*! Base key of the argument
         

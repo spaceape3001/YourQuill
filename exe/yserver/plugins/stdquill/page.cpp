@@ -61,6 +61,8 @@
 #include <yq/mithril/web/WebTemplate.hpp>
 #include <yq/mithril/web/Template.hpp>
 
+#include <yq/text/match.hpp>
+
 #include "common.hpp"
 
 using namespace yq;
@@ -96,6 +98,21 @@ using namespace yq::mithril::html;
 #include "p/user.ipp"
 #include "p/value.ipp"
 #include "p/wksp.ipp"
+
+unsigned int decode_options(WebContext&ctx)
+{
+    std::string     opts    = ctx.find_query("options");
+    unsigned int ret = 0;
+    vsplit(opts, ',', [&](std::string_view k){
+        if(is_similar(k, "attributes"))
+            ret |= WANT_ATTRIBUTES;
+        if(is_similar(k, "classes"))
+            ret |= WANT_CLASSES;
+        if(is_similar(k, "context"))
+            ret |= WANT_CONTEXT;
+    });
+    return ret;
+}
 
 namespace {
     void    x_markdown( WebHtml& out )

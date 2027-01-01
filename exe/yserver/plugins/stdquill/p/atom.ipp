@@ -25,7 +25,7 @@ namespace {
             Atom    v   = arg::atom(ctx);
             if(!v)
                 throw HttpStatus::BadArgument;
-            return json_(v);
+            return json_(v, decode_options(ctx));
         }
 
 #if 0        
@@ -68,7 +68,7 @@ namespace {
         {
             AtomVector  ret = search(ctx, ATOM);
             return json{
-                { "atoms", json_(ret) }
+                { "atoms", json_(ret, decode_options(ctx)) }
             };
         }
 

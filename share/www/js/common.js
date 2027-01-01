@@ -336,12 +336,22 @@ function clickGraph(divID, title, graphID, onoff=0){
             
             mapdiv.innerHTML    = data.html;
         });
-        
-        
-        
-        
-        
-        // fetch...
     }
 }
 
+function keyValue(table, key, value=null, id=null) {
+    let tr = document.createElement('tr');
+    let th = document.createElement('th');
+    th.setAttribute('align', 'left');
+    th.innerText = key;
+    tr.appendChild(th);
+    let td = document.createElement('td');
+    if(id != null)
+        td.setAttribute("id", id);
+    
+    if(value != null)
+        td.innerText = value;
+    tr.appendChild(td);
+    table.appendChild(tr);
+    return td;
+}

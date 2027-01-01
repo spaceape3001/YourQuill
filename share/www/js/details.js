@@ -47,20 +47,6 @@ if(!window.detailsJS){
         
     }
 
-    function keyValue(table, key, value, id=null) {
-        let tr = document.createElement('tr');
-        let th = document.createElement('th');
-        th.setAttribute('align', 'left');
-        th.innerText = key;
-        tr.appendChild(th);
-        let td = document.createElement('td');
-        if(id != null)
-            td.setAttribute("id", id);
-        
-        td.innerText = value;
-        tr.appendChild(td);
-        table.appendChild(tr);
-    }
 
     function atomHeader(data) {
         if(headerTable == null){
