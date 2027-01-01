@@ -13,6 +13,7 @@
 <script src="/js/characters.js"></script>
 <script src="/js/classes.js"></script>
 <script src="/js/details.js"></script>
+
 <script>
     var character = run("/api/character", (data) => {
         return new Character(data);

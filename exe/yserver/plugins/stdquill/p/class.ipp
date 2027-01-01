@@ -27,6 +27,50 @@ namespace {
                 throw HttpStatus::BadArgument;
             return json_(v);
         }
+        
+        json p_api_class_bases_all(WebContext& ctx)
+        {
+            Class    v   = arg::class_(ctx);
+            if(!v)
+                throw HttpStatus::BadArgument;
+            json j{
+                { "classes",  json_( cdb::base_classes( v, Sorted::YES )) }
+            };
+            return j;
+        }
+
+        json p_api_class_bases_def(WebContext& ctx)
+        {
+            Class    v   = arg::class_(ctx);
+            if(!v)
+                throw HttpStatus::BadArgument;
+            json j{
+                { "classes",  json_( cdb::def_use( v, Sorted::YES ))}
+            };
+            return j;
+        }
+
+        json p_api_class_derives_all(WebContext& ctx)
+        {
+            Class    v   = arg::class_(ctx);
+            if(!v)
+                throw HttpStatus::BadArgument;
+            json j{
+                { "classes",  json_( cdb::derived_classes( v, Sorted::YES ))}
+            };
+            return j;
+        }
+
+        json p_api_class_derives_def(WebContext& ctx)
+        {
+            Class    v   = arg::class_(ctx);
+            if(!v)
+                throw HttpStatus::BadArgument;
+            json j{
+                {"classes",  json_( cdb::def_derives( v, Sorted::YES ))}
+            };
+            return j;
+        }
 
         json p_api_class_key(WebContext& ctx)
         {
@@ -37,6 +81,73 @@ namespace {
                 { "key", cdb::key(v) }
             };
         }
+
+        json p_api_class_reverses_all(WebContext& ctx)
+        {
+            Class    v   = arg::class_(ctx);
+            if(!v)
+                throw HttpStatus::BadArgument;
+            json j{
+                { "classes",  json_( cdb::reverse_classes( v, Sorted::YES ))}
+            };
+            return j;
+        }
+
+        json p_api_class_reverses_def(WebContext& ctx)
+        {
+            Class    v   = arg::class_(ctx);
+            if(!v)
+                throw HttpStatus::BadArgument;
+            json j{
+                {"classes",  json_( cdb::def_reverses( v, Sorted::YES ))}
+            };
+            return j;
+        }
+
+        json p_api_class_sources_all(WebContext& ctx)
+        {
+            Class    v   = arg::class_(ctx);
+            if(!v)
+                throw HttpStatus::BadArgument;
+            json j{
+                { "classes",  json_( cdb::source_classes( v, Sorted::YES ))}
+            };
+            return j;
+        }
+
+        json p_api_class_sources_def(WebContext& ctx)
+        {
+            Class    v   = arg::class_(ctx);
+            if(!v)
+                throw HttpStatus::BadArgument;
+            json j{
+                { "classes",  json_( cdb::def_sources( v, Sorted::YES ))}
+            };
+            return j;
+        }
+
+        json p_api_class_targets_all(WebContext& ctx)
+        {
+            Class    v   = arg::class_(ctx);
+            if(!v)
+                throw HttpStatus::BadArgument;
+            json j{
+                { "classes",  json_( cdb::target_classes( v, Sorted::YES ))}
+            };
+            return j;
+        }
+
+        json p_api_class_targets_def(WebContext& ctx)
+        {
+            Class    v   = arg::class_(ctx);
+            if(!v)
+                throw HttpStatus::BadArgument;
+            json j{
+                { "classes",  json_( cdb::def_targets( v, Sorted::YES )) }
+            };
+            return j;
+        }
+
 
         json p_api_classes(WebContext& ctx)
         {
@@ -333,7 +444,18 @@ namespace {
             reg_webpage<p_admin_classes_create>(hPost, "/admin/classes/create");
 
             reg_webpage<p_api_class>("/api/class");
+            reg_webpage<p_api_class_bases_all>("/api/class/bases/all");
+            reg_webpage<p_api_class_bases_def>("/api/class/bases/def");
+            reg_webpage<p_api_class_derives_all>("/api/class/derives/all");
+            reg_webpage<p_api_class_derives_def>("/api/class/derives/def");
             reg_webpage<p_api_class_key>("/api/class/key");
+            reg_webpage<p_api_class_reverses_all>("/api/class/reverses/all");
+            reg_webpage<p_api_class_reverses_def>("/api/class/reverses/def");
+            reg_webpage<p_api_class_sources_all>("/api/class/sources/all");
+            reg_webpage<p_api_class_sources_def>("/api/class/sources/def");
+            reg_webpage<p_api_class_targets_all>("/api/class/targets/all");
+            reg_webpage<p_api_class_targets_def>("/api/class/targets/def");
+            
             reg_webpage<p_api_classes>("/api/classes")
                 .argument("category", "Specify category")
                 .description("Lists out classes according to search criteria, or ALL classes by default")

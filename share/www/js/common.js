@@ -130,11 +130,26 @@ class Obj {
         return 0;
     }
     
+    name() {
+        if(this.cname != null)
+            return this.cname;
+        else 
+            return this.key;
+    }
+    
+    pagetitle()
+    {
+        if(this.cpage != null)
+            return this.cpage;
+        else 
+            return this.title();
+    }
+    
     title(){
         if(this.ctitle != null)
             return this.ctitle;
         else 
-            return this.key;
+            return this.name();
     }
     
     brief(){

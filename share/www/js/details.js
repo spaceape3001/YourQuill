@@ -38,9 +38,9 @@ if(!window.detailsJS){
                 
                 let title = document.getElementById("title");
                 if(title != null){
-                    title.innerText         = pageData.title();
+                    title.innerText         = pageData.pagetitle();
                 }
-                document.title          = pageData.title();
+                document.title          = pageData.pagetitle();
                 done(pageData);
             }
         );
@@ -122,37 +122,17 @@ if(!window.detailsJS){
                     if(u != null){
                         a = document.createElement('a');
                         a.setAttribute('href', pathRewrite(window.location, u, "id="+ID));
-                        a.innerText = classList[n].title();
+                        a.innerText = classList[n].name();
                         x.appendChild(a);
                     } else {
                         var s = document.createElement('span');
-                        s.innerText = classList[n].title();
-                        x.appendChild(document.createTextNode(classList[n].title()));
+                        x.appendChild(document.createTextNode(classList[n].name()));
                     }
                 }
             }
         );
     }
 
-    function classHeader(data){
-        if(headerTable == null){
-            headerTable  = document.getElementById("ClassHeader");
-            if(headerTable == null){
-                let ad  = document.getElementById("Header");
-                if(ad == null)
-                    return;
-                headerTable   = document.createElement("table");
-                headerTable.setAttribute("id", "ClassHeader");
-                ad.appendChild(headerTable);
-            }
-        }
-        
-        headerTable.replaceChildren();  // clear
-        keyValue(headerTable, 'ID', ID);
-        keyValue(headerTable, 'Key', data.key);
-        keyValue(headerTable, 'Name', data.data.name);
-        keyValue(headerTable, 'Brief', data.brief());
-    }
 
     function tagHeader(data){
         if(headerTable == null){
@@ -275,4 +255,5 @@ if(!window.detailsJS){
             contextDiv.innerText += contextList[n].data;
         }
     }
+
 }

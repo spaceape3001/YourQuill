@@ -338,6 +338,13 @@ namespace yq::mithril::cdb {
         return s.sset(c.id);
     }
     
+    ClassVector                 def_derives(Class c, Sorted sorted)
+    {
+        static thread_local CacheQuery qs("SELECT class FROM " TBL_CLSDEF_USE " INNER JOIN " TBL_CLASSES " ON " TBL_CLSDEF_USE ".use=" TBL_CLASSES ".id WHERE use=? ORDER BY " TBL_CLASSES ".K");
+        static thread_local CacheQuery qu("SELECT class FROM " TBL_CLSDEF_USE " WHERE use=?");
+        CacheQuery& s = sorted ? qs : qu;
+        return s.vec<Class>(c.id);
+    }
     
     string_set_t                def_prefix_set(Class c)
     {
@@ -349,6 +356,14 @@ namespace yq::mithril::cdb {
     {
         static thread_local CacheQuery  s("SELECT reverse FROM " TBL_CLSDEF_REVERSE " WHERE class=?");
         return s.set<Class>(c.id);
+    }
+    
+    ClassVector          def_reverses(Class c, Sorted sorted)
+    {
+        static thread_local CacheQuery qs("SELECT reverse FROM " TBL_CLSDEF_REVERSE " INNER JOIN " TBL_CLASSES " ON " TBL_CLSDEF_USE ".use=" TBL_CLASSES ".id WHERE class=? ORDER BY " TBL_CLASSES ".K");
+        static thread_local CacheQuery qu("SELECT reverse FROM " TBL_CLSDEF_REVERSE " WHERE class=?");
+        CacheQuery& s = sorted ? qs : qu;
+        return s.vec<Class>(c.id);
     }
     
     ClassSet             def_rev_reverse_set(Class c)
@@ -384,6 +399,14 @@ namespace yq::mithril::cdb {
         return s.set<Class>(c.id);
     }
 
+    ClassVector          def_sources(Class c, Sorted sorted)
+    {
+        static thread_local CacheQuery qs("SELECT source FROM " TBL_CLSDEF_SOURCE " INNER JOIN " TBL_CLASSES " ON " TBL_CLSDEF_USE ".use=" TBL_CLASSES ".id WHERE class=? ORDER BY " TBL_CLASSES ".K");
+        static thread_local CacheQuery qu("SELECT source FROM " TBL_CLSDEF_SOURCE " WHERE class=?");
+        CacheQuery& s = sorted ? qs : qu;
+        return s.vec<Class>(c.id);
+    }
+    
     string_set_t                def_suffix_set(Class c)
     {
         static thread_local CacheQuery s("SELECT suffix FROM " TBL_CLSDEF_SUFFIX " WHERE class=?");
@@ -394,6 +417,14 @@ namespace yq::mithril::cdb {
     {
         static thread_local CacheQuery  s("SELECT target FROM " TBL_CLSDEF_TARGET " WHERE class=?");
         return s.set<Class>(c.id);
+    }
+
+    ClassVector          def_targets(Class c, Sorted sorted)
+    {
+        static thread_local CacheQuery qs("SELECT target FROM " TBL_CLSDEF_TARGET " INNER JOIN " TBL_CLASSES " ON " TBL_CLSDEF_USE ".use=" TBL_CLASSES ".id WHERE class=? ORDER BY " TBL_CLASSES ".K");
+        static thread_local CacheQuery qu("SELECT target FROM " TBL_CLSDEF_TARGET " WHERE class=?");
+        CacheQuery& s = sorted ? qs : qu;
+        return s.vec<Class>(c.id);
     }
 
     ClassSet             def_use_set(Class c)
@@ -803,13 +834,18 @@ namespace yq::mithril::cdb {
     }
 
 
-    ClassVector  sources(Class c, Sorted sorted)
+    ClassVector  source_classes(Class c, Sorted sorted)
     {
         static thread_local CacheQuery    qs("SELECT source FROM " TBL_CLASS_SOURCE " INNER JOIN " TBL_CLASSES " ON " TBL_CLASS_SOURCE ".source=" TBL_CLASSES ".id WHERE class=? ORDER BY " TBL_CLASSES ".K");
         static thread_local CacheQuery    qu("SELECT source FROM " TBL_CLASS_SOURCE " WHERE class=?");
 
         CacheQuery& s   = sorted ? qs : qu;
         return s.vec<Class>(c.id);
+    }
+
+    ClassVector  sources(Class c, Sorted sorted)
+    {
+        return source_classes(c, sorted);
     }
 
     size_t  sources_count(Class c)
@@ -898,6 +934,12 @@ namespace yq::mithril::cdb {
         return exec_class_rank_vector(s);
     }
     
+    ClassVector       targets(Class c, Sorted sorted)
+    {
+        return target_classes(c, sorted);
+    }
+
+
     std::string                 url(Class c)
     {
         static thread_local CacheQuery    s("SELECT url FROM " TBL_CLASSES " WHERE class=?");

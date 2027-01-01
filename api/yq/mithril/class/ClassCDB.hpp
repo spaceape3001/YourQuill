@@ -116,9 +116,12 @@ namespace yq::mithril::cdb {
     
     string_set_t                def_alias_set(Class);
     
+    ClassVector                 def_derives(Class, Sorted sorted=Sorted{});
+
     string_set_t                def_prefix_set(Class);
 
     ClassSet                    def_reverse_set(Class);
+    ClassVector                 def_reverses(Class, Sorted sorted=Sorted{});
     
     ClassSet                    def_rev_reverse_set(Class);
 
@@ -132,10 +135,12 @@ namespace yq::mithril::cdb {
     uint64_t                    def_rev_use_count(Class);
 
     ClassSet                    def_source_set(Class);
+    ClassVector                 def_sources(Class, Sorted sorted=Sorted{});
 
     string_set_t                def_suffix_set(Class);
 
     ClassSet                    def_target_set(Class);
+    ClassVector                 def_targets(Class, Sorted sorted=Sorted{});
 
     //! All classes that were defined "use" for this class
     ClassVector                 def_use(Class, Sorted sorted=Sorted{});
