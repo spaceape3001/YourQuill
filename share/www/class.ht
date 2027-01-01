@@ -1,20 +1,9 @@
 #! Class
 
 <div id="Header" ></div>
-<div id="ClassDepGraph" ></div>
+<div id="Lineage" ></div>
+<div id="UseGraph" ></div>
 
 <script src="/js/classes.js"></script>
 <script src="/js/details.js"></script>
-<script>
-
-    var cls = run("/api/class", (data) => {
-        return new Class(data);
-    }, firstLoad);
-    
-    function firstLoad(cls){
-    console.log(cls);
-        classHeader(cls);
-        clickGraph("ClassDepGraph", "Class Use Hierarchy", cls.data.usegraph );
-    }
-
-</script>
+<script src="/js/classpage.js"></script>

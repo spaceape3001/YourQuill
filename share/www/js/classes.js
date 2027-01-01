@@ -8,13 +8,17 @@ class Class extends Obj {
     icon(){
         return this.data.icon;
     }
-
-    title(){
+    
+    name() {
 		if(this.data.name != ''){
 			return this.data.name;
 		} else {
 			return this.key;
 		}
+    }
+
+    pagetitle(){
+        return this.name() + " (Class)";
     }
     
     brief(){
