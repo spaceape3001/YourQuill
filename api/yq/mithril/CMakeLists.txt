@@ -68,6 +68,7 @@ add_library(${PROJECT_NAME} SHARED
     thing/thing.cpp
     user/user.cpp
     util/Markdown.cpp
+    util/Rolex.cpp
     value/value.cpp
     web/PageTemplate.cpp
     web/Template.cpp

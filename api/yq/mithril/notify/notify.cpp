@@ -15,3 +15,4 @@
 #include "Stage3.ipp"
 #include "Stage4.ipp"
 #include "Stage5.ipp"
+#include "Stage6.ipp"

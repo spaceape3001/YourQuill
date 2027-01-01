@@ -7,6 +7,7 @@
 #include "Graphviz.hpp"
 #include "GraphvizCDB.hpp"
 #include "GraphvizInfo.hpp"
+#include <yq/mithril/util/Rolex.hpp>
 #include <yq/mithril/wksp/CacheQuery.hpp>
 
 namespace yq::mithril::cdb {
@@ -40,6 +41,18 @@ namespace yq::mithril::cdb {
             return Graphviz();
     }
     
+    void         db_retire(Graphviz g, unsigned expire)
+    {
+        static thread_local CacheQuery u("UPDATE Graphvizs SET expire=? WHERE id=?");
+        u.exec(clock_seconds() + expire, g.id);
+    }
+
+    void                    db_sweep(graphviz_k)
+    {
+        static thread_local CacheQuery d("DELETE FROM Graphvizs WHERE (expire > 0) AND (expire < ?)");
+        d.exec(clock_seconds());
+    }
+
     ByteArray               dot_bytes(Graphviz g)
     {
         static thread_local CacheQuery s("SELECT dot FROM Graphvizs WHERE id=?");

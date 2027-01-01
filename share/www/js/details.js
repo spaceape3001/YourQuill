@@ -134,6 +134,26 @@ if(!window.detailsJS){
         );
     }
 
+    function classHeader(data){
+        if(headerTable == null){
+            headerTable  = document.getElementById("ClassHeader");
+            if(headerTable == null){
+                let ad  = document.getElementById("Header");
+                if(ad == null)
+                    return;
+                headerTable   = document.createElement("table");
+                headerTable.setAttribute("id", "ClassHeader");
+                ad.appendChild(headerTable);
+            }
+        }
+        
+        headerTable.replaceChildren();  // clear
+        keyValue(headerTable, 'ID', ID);
+        keyValue(headerTable, 'Key', data.key);
+        keyValue(headerTable, 'Name', data.data.name);
+        keyValue(headerTable, 'Brief', data.brief());
+    }
+
     function tagHeader(data){
         if(headerTable == null){
             headerTable  = document.getElementById("TagHeader");
