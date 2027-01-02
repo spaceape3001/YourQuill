@@ -8,5 +8,4 @@
 
 <script src="/js/atoms.js"></script>
 <script src="/js/classes.js"></script>
-<script src="/js/details.js"></script>
-<script src="/js/atompage.js"></script>
+<script src="/js/atom_page.js"></script>

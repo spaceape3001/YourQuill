@@ -5,5 +5,4 @@
 <div id="UseGraph" ></div>
 
 <script src="/js/classes.js"></script>
-<script src="/js/details.js"></script>
-<script src="/js/classpage.js"></script>
+<script src="/js/class_page.js"></script>
