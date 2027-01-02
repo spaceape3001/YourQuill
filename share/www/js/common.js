@@ -210,7 +210,10 @@ function nonnull(items){
 
 
     class ToggledVisibility {
-        constructor (spnID, divID, onoff=0){
+        constructor (spnID, divID, onoff=0, onShow=null, onFirstShow=null, onHide=null){
+            this.onShow = onShow;
+            this.onFirstShow    = onFirstShow;
+            this.onHide = onHide;
             this.span = document.getElementById(spnID);
             if(this.span == null)
                 return;
@@ -258,6 +261,13 @@ function nonnull(items){
             this.openIcon.style.display    = "inline";
             this.div.style.display         = "block";
             sessionStorage.setItem(this.ssKey, 1);
+            if(this.onFirstShow != null){
+                this.onFirstShow();
+                this.onFirstShow    = null;
+            }
+            if(this.onShow != null){
+                this.onShow();
+            }
         }
         
         close()
@@ -266,6 +276,9 @@ function nonnull(items){
             this.openIcon.style.display    = "none";
             this.div.style.display         = "none";
             sessionStorage.setItem(this.ssKey, 0);
+            if(this.onHide != null){
+                this.onHide();
+            }
         }
     };
     

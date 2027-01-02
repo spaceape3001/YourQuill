@@ -1,12 +1,10 @@
 const   params    = new URLSearchParams(window.location.search);
 const   ID        = params.get('id');
-var     pageData  = null;
 var     isCharacter = false;
 
 fetch(pathRewrite(window.location, "/api/atom", "options=classes,attributes,context&id=" + ID))
         .then((response) => response.json())
         .then((data) =>  {
-    console.log(data);
     
     for(const n in data.classes){
         if(data.classes[n].key.toLowerCase() == "character")

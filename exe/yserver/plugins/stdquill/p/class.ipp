@@ -25,7 +25,7 @@ namespace {
             Class    v   = arg::class_(ctx);
             if(!v)
                 throw HttpStatus::BadArgument;
-            return json_(v);
+            return json_(v, decode_options(ctx));
         }
         
         json p_api_class_bases_all(WebContext& ctx)

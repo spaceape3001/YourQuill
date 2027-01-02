@@ -110,6 +110,8 @@ unsigned int decode_options(WebContext&ctx)
             ret |= WANT_CLASSES;
         if(is_similar(k, "context"))
             ret |= WANT_CONTEXT;
+        if(is_similar(k, "count"))
+            ret |= WANT_COUNT;
     });
     return ret;
 }
