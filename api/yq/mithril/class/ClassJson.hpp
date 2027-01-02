@@ -10,6 +10,6 @@
 #include <yq/mithril/preamble.hpp>
 
 namespace yq::mithril {
-    json json_(Class);
-    json json_(const ClassVector&);
+    json json_(Class, unsigned int options=0);
+    json json_(const ClassVector&, unsigned int options=0);
 }

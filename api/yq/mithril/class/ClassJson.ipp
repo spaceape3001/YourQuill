@@ -4,6 +4,7 @@
 //
 ////////////////////////////////////////////////////////////////////////////////
 
+#include <yq/mithril/atom/AtomCDB.hpp>
 #include <yq/mithril/class/ClassCDB.hpp>
 #include <yq/mithril/class/ClassInfo.hpp>
 #include <yq/mithril/class/ClassJson.hpp>
@@ -11,7 +12,7 @@
 #include <yq/net/json.hpp>
 
 namespace yq::mithril {
-    json json_(Class x)
+    json json_(Class x, unsigned int options)
     {
         Class::Info i   = cdb::info(x);
         
@@ -27,14 +28,17 @@ namespace yq::mithril {
         
         if(i.category)
             j["category"]   = i.category.id;
+            
+        if(options & WANT_COUNT)
+            j["count"]      = cdb::count_atoms(x);
         return j;
     }
     
-    json json_(const ClassVector& xs)
+    json json_(const ClassVector& xs, unsigned int options)
     {
         json j = json::array();
         for(Class x : xs)
-            j.push_back(json_(x));
+            j.push_back(json_(x, options));
         return j;
     }
 }

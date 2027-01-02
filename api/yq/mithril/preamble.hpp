@@ -314,7 +314,8 @@ namespace yq::mithril {
     enum {
         WANT_CLASSES        = 1 << 18, //!< Want classes
         WANT_ATTRIBUTES     = 1 << 19,
-        WANT_CONTEXT        = 1 << 20
+        WANT_CONTEXT        = 1 << 20,
+        WANT_COUNT          = 1 << 21
     };
     
     namespace cdb {

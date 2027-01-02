@@ -3,60 +3,50 @@ const ID        = params.get('id');
 
 var lineageTable = null;
 
-var cls = run("/api/class", (data) => {
-    return new Class(data);
-}, firstLoad);
+fetch(pathRewrite(window.location, "/api/class", "options=count&id=" + ID))
+        .then((response) => response.json())
+        .then((data) =>  
+{
+    classHeader(data);
+    classLineage(data);
+    clickGraph("UseGraph", "Class Use Hierarchy", data.usegraph );
+});
 
-function firstLoad(cls){
-    classHeader(cls);
-    classLineage(cls);
-    clickGraph("UseGraph", "Class Use Hierarchy", cls.data.usegraph );
-}
 
 function classHeader(data){
-    if(headerTable == null){
-        headerTable  = document.getElementById("ClassHeader");
-        if(headerTable == null){
-            let ad  = document.getElementById("Header");
-            if(ad == null)
-                return;
-            headerTable   = document.createElement("table");
-            headerTable.setAttribute("id", "ClassHeader");
-            ad.appendChild(headerTable);
-        }
-    }
+    let header = document.getElementById("Header");
+    if(header == null)
+        return;
+    let headerTable   = document.createElement("table");
+    header.appendChild(headerTable);
     
     headerTable.replaceChildren();  // clear
     keyValue(headerTable, 'ID', ID);
     keyValue(headerTable, 'Key', data.key);
-    keyValue(headerTable, 'Name', data.data.name);
-    keyValue(headerTable, 'Brief', data.brief());
+    keyValue(headerTable, 'Name', data.name);
+    keyValue(headerTable, 'Brief', data.brief);
     
+    let acnt = keyValue(headerTable, "Atoms");
+    let a    = document.createElement("a");
+    a.setAttribute("href", "/atoms?class=" + data.key);
+    acnt.appendChild(a);
+    a.appendChild(document.createTextNode(data.count));
 }
 
 function classLineage(data){
-    if(lineageTable == null){
-        lineageTable  = document.getElementById("ClassLineage");
-        if(lineageTable == null){
-            let ad  = document.getElementById("Lineage");
-            if(ad == null)
-                return;
-            
-            headerSpan(ad, "LineageSpan", "Class Lineage");
-            
-            let ad2 = document.createElement("div");
-            ad2.setAttribute("id", "LineageDiv");
-            ad.appendChild(ad2);
-            
-            new ToggledVisibility("LineageSpan", "LineageDiv", 1);
-            
-            lineageTable   = document.createElement("table");
-            lineageTable.setAttribute("id", "ClassLineage");
-            ad2.appendChild(lineageTable);
-        }
-    }
+    let lineage = document.getElementById("Lineage");
+    if(lineage == null)
+        return;
+    headerSpan(lineage, "LineageSpan", "Class Lineage");
+        
+    let ad2 = document.createElement("div");
+    ad2.setAttribute("id", "LineageDiv");
+    lineage.appendChild(ad2);
     
-    lineageTable.replaceChildren();  // clear
+    new ToggledVisibility("LineageSpan", "LineageDiv", 1);
+    
+    let lineageTable   = document.createElement("table");
+    ad2.appendChild(lineageTable);
     
     keyValue(lineageTable, 'Base (def)', "(pending)", "ClassBaseDef");
     keyValue(lineageTable, 'Base (all)', "(pending)", "ClassBaseAll");
@@ -106,6 +96,5 @@ function classesLine(path, elem){
         }
     });
 }
-
 
 
