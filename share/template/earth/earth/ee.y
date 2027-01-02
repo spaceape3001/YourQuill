@@ -1,9 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<yq_leaf>
-    <title>Estonia</title>
-    <abbr>ee</abbr>
-    <class>place</class>
-    <class>Nation</class>
-    <attr key="name" id="1">Estonia</attr>
-    <context/>
-</yq_leaf>
+%       Estonia
+%abbr   ee
+%is     Nation

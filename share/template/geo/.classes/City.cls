@@ -1,6 +1,6 @@
 %      City
 plural City
-is     place
+is     geo
 is     government
 
 

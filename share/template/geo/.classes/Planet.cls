@@ -1,4 +1,4 @@
 %       Planet
 plural  Planets
-is      place
+is      geo
 

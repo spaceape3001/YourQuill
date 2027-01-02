@@ -1,3 +1,3 @@
 %      Road
 plural Road
-is     place
+is     lineal

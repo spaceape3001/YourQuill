@@ -2,5 +2,5 @@
 plural  Nation
 is      Government
 is      Group
-is      Place
+is      Areal
 

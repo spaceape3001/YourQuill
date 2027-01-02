@@ -1,9 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<yq_leaf>
-    <title>Sudan</title>
-    <abbr>sd</abbr>
-    <class>place</class>
-    <class>Nation</class>
-    <attr key="name" id="1">Sudan</attr>
-    <context/>
-</yq_leaf>
+%       Sudan
+%abbr   sd
+%is     Nation

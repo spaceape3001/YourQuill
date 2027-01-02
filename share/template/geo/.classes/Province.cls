@@ -2,5 +2,5 @@
 plural  Provinces
 is      Government
 is      Group
-is      Place
+is      areal
 

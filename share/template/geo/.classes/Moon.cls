@@ -1,3 +1,3 @@
 %       Moon
 plural  Moons
-is      place
+is      geo

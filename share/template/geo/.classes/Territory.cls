@@ -1,4 +1,4 @@
 %      Territory
 plural Territories
-is      place
-is	group
+is      geo
+is	    areal

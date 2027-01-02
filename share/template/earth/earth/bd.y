@@ -1,3 +1,3 @@
 %       Bangladesh
 %abbr   bd
-%is     Nation</class>
+%is     Nation

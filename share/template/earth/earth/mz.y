@@ -1,9 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<yq_leaf>
-    <title>Mozambique</title>
-    <abbr>mz</abbr>
-    <class>place</class>
-    <class>Nation</class>
-    <attr key="name" id="1">Mozambique</attr>
-    <context/>
-</yq_leaf>
+%       Mozambique
+%abbr   mz
+%is     Nation
