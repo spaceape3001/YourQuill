@@ -314,7 +314,7 @@ namespace {
 
         if(chg == Change::Removed){
             static thread_local CacheQuery stmts[] = {
-                CacheQuery("DELETE FROM " TBL_CLASS_ALIAS " WHERE class=?"),
+                CacheQuery("DELETE FROM " TBL_CLSDEF_ALIAS " WHERE class=?"),
                 CacheQuery("DELETE FROM " TBL_CLSDEF_PREFIX " WHERE class=?"),
                 CacheQuery("DELETE FROM " TBL_CLSDEF_SUFFIX " WHERE class=?"),
                 CacheQuery("DELETE FROM " TBL_CLASS_DEPEND " WHERE class=?"),

@@ -1,4 +1,4 @@
-Geo is a template for earth-based geography (common).  Countries are the
+Earth is a template for earth-based geography (common).  Countries are the
 two-letter internet code.  States/provinces are two-letter postal codes. 
 It'll be assumed that "plot" is included, so classes will be accordingly.
 
