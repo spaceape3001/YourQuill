@@ -1,0 +1,2 @@
+%       South America
+%is     Continent

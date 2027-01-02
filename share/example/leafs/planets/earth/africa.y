@@ -1,0 +1,2 @@
+% Africa
+%is Continent

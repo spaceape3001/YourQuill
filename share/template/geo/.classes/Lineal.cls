@@ -1,0 +1,2 @@
+% Lineal
+is Geo
